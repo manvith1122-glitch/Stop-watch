@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Stopwatch App</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <header>
+    <p>Stop<span>watch</span></p>
+  </header>
+
+  <div class="clock-wrap">
+    <svg viewBox="0 0 280 280" xmlns="http://www.w3.org/2000/svg">
+      <circle class="arc-track" cx="140" cy="140" r="124"/>
+      <circle class="arc-track" cx="140" cy="140" r="106"/>
+      <circle class="arc-track" cx="140" cy="140" r="88"/>
+      <circle class="arc-prog arc-sec" id="arc-sec"
+        cx="140" cy="140" r="124"
+        stroke-dasharray="779.20" stroke-dashoffset="779.20"
+        transform="rotate(-90 140 140)"/>
+      <circle class="arc-prog arc-min" id="arc-min"
+        cx="140" cy="140" r="106"
+        stroke-dasharray="665.97" stroke-dashoffset="665.97"
+        transform="rotate(-90 140 140)"/>
+      <circle class="arc-prog arc-hr" id="arc-hr"
+        cx="140" cy="140" r="88"
+        stroke-dasharray="552.92" stroke-dashoffset="552.92"
+        transform="rotate(-90 140 140)"/>
+    </svg>
+    <div class="time-display">
+      <div class="time-main" id="display-hms">00:00:00</div>
+      <div class="time-ms"   id="display-ms">.00</div>
+      <div class="status-dot" id="status-dot"></div>
+    </div>
+  </div>
+
+ 
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#1D9E75"></div> Seconds
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#378ADD"></div> Minutes
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background:#7F77DD"></div> Hours
+    </div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-sm btn-reset" id="btn-reset" title="Reset">
+      <i class="ti ti-refresh"></i> Reset
+    </button>
+    <button class="btn btn-main start" id="btn-toggle" title="Start / Pause">
+      <i class="ti ti-player-play" id="play-icon"></i>
+    </button>
+    <button class="btn btn-sm btn-lap" id="btn-lap" title="Record Lap">
+      <i class="ti ti-flag"></i> Lap
+    </button>
+  </div>
+
+  <div class="laps-section">
+    <div class="laps-header">
+      <span>Lap</span>
+      <span>Split time</span>
+      <span>Total</span>
+    </div>
+    <div class="laps-list" id="laps-list">
+      <div class="empty-laps" id="empty-msg">
+        <i class="ti ti-clock" style="font-size:28px;display:block;margin-bottom:8px;opacity:.4"></i>
+        No laps recorded yet
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
